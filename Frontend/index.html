@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecodeTech</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>DecodeTech</h1>
+        <button id="theme-toggle" class="theme-btn" title="Toggle Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+        <h2>Search Technology</h2>
+        <input type="text" id="techInput" placeholder="Enter technology">
+        <input type="text" id="categoryInput" placeholder="Category">
+        <input type="number" id="yearInput" placeholder="Year">
+        <button id="searchBtn">Search & Save</button>
+
+        <div id="loading" style="display:none;">Loading...</div>
+
+        <h2>Recent Searches</h2>
+        <div class="container" id="recent"></div>
+
+        <h2>Trending Technologies</h2>
+        <div class="container" id="trending"></div>
+    </header>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 DecodeTech</p>
+            <p>Built with <span class="heart">❤</span> by
+                <a href="https://github.com/rutujayadav72" target="_blank">Rutuja Yadav</a>
+            </p>
+        </div>
+    </footer>
+
+
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>

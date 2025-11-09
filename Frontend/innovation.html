@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecodeTech | Innovation Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+    <header>
+      <button><a href="index.html">⬅back</a></button>
+        <h1 id="techTitle"></h1>
+        <button id="theme-toggle" class="theme-btn" title="Toggle Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+        <img id="techImage" src="" alt="" style="max-width:400px;">
+        <p id="techDescription"></p>
+        <a id="techSource" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+            Read more on Wikipedia
+        </a>
+        <h4>Future Insight</h4>
+        <p id="techFuture"></p>
+
+        <h4>Modern Application / Problem-Solving Section</h4>
+        <p id="modernApplication"></p>
+
+        <h4>Timeline</h4>
+        <pre id="techTimeline"></pre>
+
+        <h4>Related Technologies</h4>
+        <p id="techRelated"></p>
+
+        <p><strong>Category:</strong> <span id="techCategory"></span> | <strong>Year:</strong> <span
+                id="techYear"></span>
+        </p>
+    </header>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 DecodeTech</p>
+            <p>Built with <span class="heart">❤</span> by
+                <a href="https://github.com/rutujayadav72" target="_blank">Rutuja Yadav</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const API_BASE = "http://localhost:5000/api/innovations";
+
+        // Get title from URL
+        const params = new URLSearchParams(window.location.search);
+        const title = params.get('title');
+
+        if (title) {
+            Promise.all([
+                fetch(`${API_BASE}/recent`).then(res => res.json()),
+                fetch(`${API_BASE}/trending`).then(res => res.json())
+            ])
+                .then(([recent, trending]) => {
+                    const allData = [...recent, ...trending];
+                    const tech = allData.find(d => d.title === decodeURIComponent(title));
+                    if (tech) {
+                        document.getElementById('techTitle').innerText = tech.title;
+                        document.getElementById('techImage').src = tech.image_url || '';
+                        document.getElementById('techDescription').innerText = tech.description;
+                        const sourceLink = document.getElementById('techSource');
+                        if (tech.source_url) {
+                            sourceLink.href = tech.source_url;
+                            sourceLink.innerText = "Read more on Wikipedia";
+                            sourceLink.style.display = 'inline'; // make visible if hidden by default
+                        } else {
+                            sourceLink.style.display = 'none';
+                        }
+                        document.getElementById('techFuture').innerText = tech.future_insight;
+                        document.getElementById('modernApplication').innerText = tech.modern_application;
+                        document.getElementById('techTimeline').innerText = tech.timeline || "No timeline available";
+                        document.getElementById('techRelated').innerText = tech.related_tech;
+
+                        document.getElementById('techCategory').innerText = tech.category;
+                        document.getElementById('techYear').innerText = tech.year;
+                    }
+                })
+                .catch(err => console.error(err));
+
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            // Load saved theme or system preference
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.body.classList.add('dark-mode');
+            }
+
+            // Toggle on click
+            themeToggleBtn.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+
+                // Save preference
+                if (document.body.classList.contains('dark-mode')) {
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
